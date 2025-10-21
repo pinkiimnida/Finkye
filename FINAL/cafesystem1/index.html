@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Management System</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f9f9f9;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background-color: #6b4f4f;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 24px;
+  }
+  .container {
+    width: 90%;
+    margin: 20px auto;
+  }
+  .menu-section, .order-section, .summary-section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+  }
+  .menu-item {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    background: #fff8f2;
+    padding: 10px;
+  }
+  .menu-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  button {
+    background-color: #6b4f4f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  button:hover {
+    background-color: #8c6a6a;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    text-align: center;
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+  }
+  .summary {
+    text-align: right;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .cash-input {
+    float: right;
+    margin-top: 10px;
+  }
+
+  /* ✨ Button glow and click animation */
+button {
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: left 0.4s;
+}
+
+button:hover::after {
+  left: 100%;
+}
+
+/* 🌟 Glow effect on click */
+button:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 15px 4px rgba(255, 223, 186, 0.8);
+}
+
+/* 💡 Special glowing animation for active buttons (Add/Update/Delete/Checkout) */
+button:focus {
+  outline: none;
+  animation: glowPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    box-shadow: 0 0 10px #d4a373, 0 0 20px #d4a373, 0 0 30px #d4a373;
+  }
+  to {
+    box-shadow: 0 0 20px #ffe5b4, 0 0 40px #ffe5b4, 0 0 60px #ffe5b4;
+  }
+}
+
+/* 🌟 Glow effect when hovering over menu boxes */
+.menu-item {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px 5px rgba(255, 223, 186, 0.7);
+  border-color: #d4a373;
+}
+
+/* ✨ Smooth glow around image too */
+.menu-item img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px 3px rgba(255, 200, 150, 0.8);
+}
+
+/* 🌟 Glowing centered box for "Order Completed" */
+.summary-section {
+  max-width: 400px;
+  margin: 40px auto;
+  text-align: center;
+  background: #fff8f2;
+  border: 2px solid #d4a373;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 0 25px 5px rgba(212, 163, 115, 0.6);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+/* ✨ Glow pulse animation */
+.summary-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px 10px rgba(255, 223, 186, 0.8);
+}
+
+/* 🕯️ Elegant heading style */
+.summary-section h2 {
+  color: #6b4f4f;
+  font-size: 24px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(212, 163, 115, 0.5);
+}
+
+/* 💬 Info text inside summary */
+.summary-section p {
+  font-size: 16px;
+  color: #4a3b3b;
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+
+/* 💰 Make Cash input and Checkout button bigger & side-by-side with glow */
+.cash-input {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.cash-input input {
+  font-size: 18px;
+  padding: 8px 12px;
+  width: 150px;
+  border-radius: 8px;
+  border: 1px solid #d4a373;
+  box-shadow: 0 0 10px rgba(212, 163, 115, 0.5);
+  transition: 0.3s ease;
+}
+
+.cash-input input:focus {
+  outline: none;
+  box-shadow: 0 0 20px 5px rgba(255, 223, 186, 0.9);
+}
+
+/* ✨ Glowing Checkout button */
+.cash-input button {
+  font-size: 18px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background-color: #6b4f4f;
+  box-shadow: 0 0 15px rgba(212, 163, 115, 0.7);
+  transition: 0.3s ease;
+}
+
+.cash-input button:hover {
+  background-color: #8c6a6a;
+  transform: scale(1.05);
+  box-shadow: 0 0 25px 8px rgba(255, 223, 186, 0.9);
+}
+
+
+
+</style>
+</head>
+<body>
+
+<header>☕ Café Management System</header>
+<div class="container">
+
+  <!-- 🔌 Connect to Arduino -->
+  <button onclick="connectArduino()">🔌 Connect to Arduino</button>
+
+  <!-- Coffee Menu Section -->
+  <div class="menu-section">
+    <h2>☕ Coffee Menu</h2>
+    <div class="menu-grid" id="menuList"></div>
+  </div>
+
+  <!-- Snacks Menu Section -->
+  <div class="menu-section">
+    <h2>🍔 Snacks Menu</h2>
+    <div class="menu-grid" id="snackList"></div>
+  </div>
+
+  <!-- Desserts & Cold Drinks Section -->
+  <div class="menu-section">
+    <h2>🍰 Desserts & Cold Drinks</h2>
+    <div class="menu-grid" id="dessertList"></div>
+  </div>
+
+  <!-- Order Section -->
+  <div class="order-section">
+    <h2>🧾 Current Order</h2>
+    <table id="orderTable">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price (₱)</th>
+          <th>Qty</th>
+          <th>Total (₱)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="summary">
+      Total: ₱<span id="total">0</span><br>
+      <div class="cash-input">
+        Cash: ₱<input type="number" id="cashInput" placeholder="Enter cash">
+        <button onclick="checkout()">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Section -->
+  <div class="summary-section">
+    <h2>Order Completed</h2>
+    <p><b>Name:</b> <span id="custName">---</span></p>
+    <p><b>Date:</b> <span id="dateNow"></span></p>
+    <p><b>Change:</b> ₱<span id="change">0</span></p>
+  </div>
+
+</div>
+
+<script>
+  // ☕ Coffee Menu
+  const menu = [
+    { name: "Espresso", price: 80, img: "espresso.png" },
+    { name: "Latte", price: 120, img: "latte.webp" },
+    { name: "Cappuccino", price: 130, img: "capuccino.webp" },
+    { name: "Iced Coffee", price: 100, img: "iced-cafe.jpg" },
+    { name: "Mocha", price: 140, img: "mochaa.jpg" },
+    { name: "Macchiato", price: 75, img: "macchiatto.jpg" },
+    { name: "Okinawa Milktea", price: 120, img: "okinawa milktea.jpg"},
+    { name: "Matcha Milktea", price: 130, img: "matcha.jpg" }
+
+  ];
+
+  // 🍔 Snacks Menu
+  const snacks = [
+    { name: "French Fries", price: 60, img: "fries.jpg" },
+    { name: "Burger", price: 90, img: "burger.jpg" },
+    { name: "Siomai", price: 50, img: "siomai.jpg" },
+    { name: "Potato Roll", price: 70, img: "potato roll.jpg" },
+    { name: "Hotdog Sandwich", price: 85, img: "hotdog.jpg" },
+    { name: "Tuna Sandwich", price: 100, img: "tuna.jpg" },
+    { name: "Ensaymada", price: 70, img: "ensaymada.jpg" },
+    { name: "Spaghetti", price: 90, img: "spag.jpg" }
+
+  ];
+
+  // 🍰 Desserts & Cold Drinks
+  const desserts = [
+    { name: "Chocolate Cake", price: 150, img: "chocolate cake.jpg" },
+    { name: "Donut", price: 65, img: "Donut.jpg" },
+    { name: "Ice Cream", price: 80, img: "Ice Cream.jpg" },
+    { name: "Cold Brew", price: 120, img: "Cold Brew.jpg" },
+    { name: "Milkshake", price: 110, img: "Milk Shake.jpg" },
+    { name: "Iced Tea", price: 70, img: "icetea.jpg" },
+    { name: "Cupcake", price: 70, img: "cupcake.jpg" },
+    { name: "Coke", price: 30, img: "coke.jpg" }
+
+
+  ];
+
+  const order = [];
+  const menuList = document.getElementById('menuList');
+  const snackList = document.getElementById('snackList');
+  const dessertList = document.getElementById('dessertList');
+  const orderTable = document.querySelector('#orderTable tbody');
+  const totalEl = document.getElementById('total');
+  const changeEl = document.getElementById('change');
+  const dateNow = document.getElementById('dateNow');
+  const custName = document.getElementById('custName');
+  let port, writer;
+
+  dateNow.textContent = new Date().toLocaleString();
+
+  // Render Coffee Menu
+  menu.forEach((item, i) => renderMenuItem(item, i, 'coffee', menuList));
+
+  // Render Snack Menu
+  snacks.forEach((item, i) => renderMenuItem(item, i, 'snack', snackList));
+
+  // Render Dessert Menu
+  desserts.forEach((item, i) => renderMenuItem(item, i, 'dessert', dessertList));
+
+  // Function to render each item
+  function renderMenuItem(item, index, type, listContainer) {
+    const div = document.createElement('div');
+    div.className = 'menu-item';
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.name}">
+      <h4>${item.name}</h4>
+      <p>₱${item.price}</p>
+      <button onclick="addToOrder('${type}', ${index})">Add</button>
+    `;
+    listContainer.appendChild(div);
+  }
+
+  // Add to order
+  function addToOrder(type, index) {
+    const item =
+      type === 'coffee' ? menu[index] :
+      type === 'snack' ? snacks[index] : desserts[index];
+
+    const existing = order.find(o => o.name === item.name);
+    if (existing) {
+      existing.qty++;
+      existing.total = existing.qty * existing.price;
+    } else {
+      order.push({ ...item, qty: 1, total: item.price });
+    }
+    renderOrder();
+  }
+
+  // Render order table
+  function renderOrder() {
+    orderTable.innerHTML = '';
+    let total = 0;
+    order.forEach((o, index) => {
+      total += o.total;
+      orderTable.innerHTML += `
+        <tr>
+          <td>${o.name}</td>
+          <td>${o.price}</td>
+          <td>${o.qty}</td>
+          <td>${o.total}</td>
+          <td>
+            <button onclick="updateItem(${index})">📝 Update</button>
+            <button onclick="deleteItem(${index})">🗑️ Delete</button>
+          </td>
+        </tr>
+      `;
+    });
+    totalEl.textContent = total;
+  }
+
+  // Update quantity
+  function updateItem(index) {
+    const newQty = prompt("Enter new quantity:", order[index].qty);
+    if (newQty && !isNaN(newQty) && newQty > 0) {
+      order[index].qty = parseInt(newQty);
+      order[index].total = order[index].qty * order[index].price;
+      renderOrder();
+    }
+  }
+
+  // Delete item
+  function deleteItem(index) {
+    if (confirm("Remove this item?")) {
+      order.splice(index, 1);
+      renderOrder();
+    }
+  }
+
+  // Connect to Arduino
+  async function connectArduino() {
+    try {
+      port = await navigator.serial.requestPort();
+      await port.open({ baudRate: 9600 });
+      writer = port.writable.getWriter();
+      alert("✅ Connected to Arduino!");
+    } catch (err) {
+      alert("❌ Connection failed: " + err);
+    }
+  }
+
+  // Checkout
+  async function checkout() {
+    const cash = parseFloat(document.getElementById('cashInput').value);
+    const total = parseFloat(totalEl.textContent);
+    if (isNaN(cash) || cash < total) {
+      alert("Insufficient cash!");
+      return;
+    }
+
+    const change = cash - total;
+    changeEl.textContent = change;
+    const name = prompt("Enter customer name:");
+    custName.textContent = name || "Guest";
+    alert(`Transaction complete! Change: ₱${change}`);
+
+    // Send to Arduino
+    if (writer) {
+      const message = `TOTAL:${total};CHANGE:${change};\n`;
+      const encoder = new TextEncoder();
+      await writer.write(encoder.encode(message));
+      console.log("Sent to Arduino:", message);
+    } else {
+      alert("⚠️ Arduino not connected!");
+    }
+  }
+</script>
+</body>
+</html>

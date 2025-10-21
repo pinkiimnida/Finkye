@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finkye Palmero - Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #b4a6a6;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    .resume-container {
+      width: 80%;
+      max-width: 1000px;
+      background: #fff;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      grid-column: span 2;
+      background: #2c3e50;
+      color: #fff;
+      padding: 25px 30px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .header h2 {
+      margin: 5px 0 0;
+      font-weight: 400;
+      font-size: 1.1rem;
+    }
+
+    /* Left column */
+    .left {
+      padding: 30px;
+      background: #fff;
+    }
+
+    .left p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .section-title {
+      font-weight: 600;
+      color: #2c3e50;
+      margin: 25px 0 10px;
+      font-size: 1.1rem;
+      border-bottom: 2px solid #00bfa6;
+      display: inline-block;
+      padding-bottom: 3px;
+    }
+
+    .work-item, .edu-item {
+      margin-top: 10px;
+    }
+
+    .work-item h3, .edu-item h3 {
+      margin: 0;
+      color: #222;
+      font-weight: 600;
+    }
+
+    .work-item p, .edu-item p {
+      margin: 5px 0;
+      font-size: 0.9rem;
+    }
+
+    .work-item ul {
+      margin-top: 5px;
+      padding-left: 30px;
+    }
+
+    .work-item ul li {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Right column */
+    .right {
+      background: #fafafa;
+      padding: 30px;
+      border-left: 1px solid #ddd;
+    }
+
+    .profile-photo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-photo img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 3px solid #2c3e50;
+      object-fit: cover;
+    }
+
+    .contact, .skills {
+      margin-bottom: 30px;
+    }
+
+    .contact h3, .skills h3 {
+      color: #2c3e50;
+      font-weight: 600;
+      border-bottom: 2px solid #00bfa6;
+      padding-bottom: 3px;
+      display: inline-block;
+    }
+
+    .contact p, .skills p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .skills ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+
+    .skills ul li {
+      background: #00bfa6;
+      color: #fff;
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 4px 3px;
+      border-radius: 15px;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .resume-container {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        text-align: center;
+      }
+
+      .right {
+        border-left: none;
+        border-top: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="resume-container">
+    <div class="header">
+      <h1>Finkye Palmero</h1>
+      <h2>Website Developer</h2>
+    </div>
+
+    <div class="left">
+      <p>
+        Dynamic Website Developer Intern at Bangkok Post, skilled in HTML, CSS, and JavaScript,
+        successfully enhanced user engagement through responsive design. Proficient in SQL reporting
+        and project documentation, I excel in UI/UX principles, delivering visually appealing web pages
+        while collaborating effectively with teams to achieve project goals.
+      </p>
+
+      <h3 class="section-title">Work History</h3>
+
+      <div class="work-item">
+        <p><strong>2022-01 - 2025-01</strong></p>
+        <h3>Website Developer Intern</h3>
+        <p><em>Bangkok Post, Bangkok (Remote)</em></p>
+        <ul>
+          <li>Developed and maintained responsive websites using HTML, CSS, and JavaScript.</li>
+          <li>Created SQL-based reports for data-driven performance tracking.</li>
+          <li>Improved UI/UX for increased engagement and accessibility.</li>
+          <li>Wrote clean, reusable code and collaborated with the dev team on design updates.</li>
+        </ul>
+      </div>
+
+      <h3 class="section-title">Education</h3>
+      <div class="edu-item">
+        <p><strong>Expected in 2026-06</strong></p>
+        <h3>Bachelor of Science in Web Development</h3>
+        <p><em>Davao Del Sur State College (DSSC) — Matti, Digos City</em></p>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="profile-photo">
+        <img src="mypic2.jpg" alt="Finkye Palmero">
+      </div>
+
+      <div class="contact">
+        <h3>Contact</h3>
+        <p><strong>Address:</strong> Digos City, Philippines 8002</p>
+        <p><strong>Phone:</strong> 09910127709</p>
+        <p><strong>Email:</strong> palmerofinkye195@gmail.com</p>
+      </div>
+
+      <div class="skills">
+        <h3>Skills</h3>
+        <ul>
+          <li>HTML Development</li>
+          <li>CSS Styling</li>
+          <li>JavaScript Programming</li>
+          <li>SQL Reporting</li>
+          <li>UI/UX Principles</li>
+          <li>Responsive Design</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+  <title>E-Portfolio — Single File</title>
+  <head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand"><span class="dot"></span><div>MY PORTFOLIO</div></div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home" class="navlink active">Home</a></li>
+          <li><a href="#resume" class="navlink">Resume</a></li>
+          <li><a href="#education" class="navlink">Education</a></li>
+          <li><a href="#experience" class="navlink">Experience</a></li>
+          <li><a href="#projects" class="navlink">Projects</a></li>
+          <li><a href="#activities" class="navlink">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="reveal">
+      <div class="hero">
+         <div class="profile-pic-container">
+            <img src="mypic3.jpg" alt="Your Picture" class="profile-pic">
+        </div>
+        <h1>Hi, I'm <span style="color:var(--accent)">Finkye</span></h1>
+        <p class="lead">I'm a UI/UX designer & web developer focused on building clean, accessible, and responsive web experiences. </p>
+        <div class="cta-row">
+          <a class="btn" href="#projects">See Projects</a>
+          <a class="btn outline" href="#resume">Download CV</a>
+        </div>
+        
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">Skills: <span class="tag">HTML</span> <span class="tag">CSS</span> <span class="tag">JavaScript</span></div>
+
+        <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+
+      </div>
+      
+
+      <aside class="profile-card">
+        <div style="display:flex;align-items:center">
+          <div class="avatar">FP</div>
+          <div class="meta">
+            <div class="profile-top"><strong>Finkye Palmero</strong></div>
+            <div style="color:var(--muted);font-size:13px">Frontend Developer — open to opportunities</div>
+            <div class="tags">
+              <div class="tag">Accessibility</div>
+              <div class="tag">Responsive</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px;color:var(--muted);font-size:14px"> I'm Finkye Palmero, I am willing to Learn.</div>
+      
+    <div class="carousel">
+  <div class="slides">
+    <div class="slide"><img src="Mywebsite.png" alt="Slide 1"></div>
+    <div class="slide"><img src="mynetbeans1.png" alt="Slide 2"></div>
+    <div class="slide"><img src="mycapcut.png" alt="Slide 3"></div>
+  </div>
+
+ 
+     </aside>
+    </section>
+
+    <!-- RESUME (timeline style) -->
+    <section id="resume" class="section">
+   
+  </div>
+
+  <div class="resume-container">
+    <div class="resume-text">
+      <h1>Professional Resume</h1>
+       <p>
+      I'm a passionate web developer who enjoys building visually appealing and user-friendly web applications. 
+      I love learning new technologies and continuously improving my skills to create better digital experiences.
+    </p>
+      <button class="resume-button" onclick="toggleResume()">View Resume</button>
+    </div>
+
+    <div class="resume-card" id="resumeCard" style="display: none;">
+      <h2>Finkye</h2>
+      <p><strong>Career Objective:</strong><br>
+      To obtain a position where I can utilize my skills in programming, design, and innovation to contribute to the company’s success.</p>
+      <p><strong>Skills:</strong><br>
+      HTML, CSS, JavaScript, C++, Java, Arduino, UI/UX Design</p>
+      <p><strong>Education:</strong><br>
+      Diploma Information Technology<br>Davao del Sur State College, Present 2025</p>
+
+       <a href="about.html" target="_blank" class="about-btn">Hire Me</a>
+    </div>
+  </div>
+
+</section>
+
+    <!-- EDUCATION (cards) -->
+    <section id="education" class="reveal">
+      <section id="education" class="section">
+    
+   <h1>Education</h1>
+
+  <div class="edu-container">
+
+    <div class="edu-card">
+      <h3>Elementary</h3>
+      <p>Graduated from San Isidro Elementary School<br>Batch 2015-2016</p>
+    </div>
+
+    <div class="edu-card">
+      <h3>High School</h3>
+      <p>Completed Junior High at Saint Mary’s Academy<br>Batch 2018-2019</p>
+    </div>
+
+    <div class="edu-card">
+      <h3>Senior High</h3>
+      <p>Graduated from ABC Senior High School<br>ICT Strand – Batch 2020-2021</p>
+    </div>
+
+    <div class="edu-card">
+      <h3>College</h3>
+      <p>Currently studying at XYZ University<br>Bachelor of Science in Information Technology</p>
+    </div>
+
+  </div>
+</section>
+
+    <!-- EXPERIENCE (split alternating) -->
+    <section id="experience" class="reveal">
+   
+
+  <h1>Experience</h1>
+
+  <div class="experience-container">
+
+    <div class="exp-card">
+      <div class="exp-image" style="background-image: url('https://images.unsplash.com/photo-1532614338840-ab30cf10ed36?auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="exp-badge">2025</div>
+      <div class="exp-info">
+        <h3>Practicing Website Design</h3>
+        <p>Created responsive websites and improved UI design using HTML, CSS, and JS at ABC Tech.</p>
+      </div>
+      <div class="exp-footer">
+        <span>💼DSSC</span>
+        <span>1week</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-image" style="background-image: url('https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="exp-badge">2025</div>
+      <div class="exp-info">
+        <h3>On the Job Traing(OJT)</h3>
+        <p>My responsibilities included creating webpage layouts, organizing visual content, and ensuring that the site was user-friendly and responsive.</p>
+      </div>
+      <div class="exp-footer">
+        <span>🎨IGPE</span>
+        <span>1month</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-image" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="exp-badge">2025</div>
+      <div class="exp-info">
+        <h3>Frontend Developer</h3>
+        <p>Implemented responsive and modern café-themed UI using CSS, including layout grids, transitions, and hover effects to enhance user experience."</p>
+      </div>
+      <div class="exp-footer">
+        <span>💻WEB Subject</span>
+        <span>Present</span>
+      </div>
+    </div>
+
+  </section>
+
+    <!-- PROJECTS (masonry-like) -->
+        <section id="projects" class="section"> 
+   <section id="projects-grid" class="reveal">
+     <section class="projects-section">
+  <div class="projects-content">
+    <h1>Projects</h1>
+
+  <div class="projects-container">
+    <div class="project-card" data-title="Cafe System" onclick="showProject('project1')">
+      <img src="mynetbeans1.png" alt="Cafe System">
+    </div>
+    <div class="project-card" data-title="Portfolio Website" onclick="showProject('project2')">
+      <img src="Mywebsite.png" alt="Website Portfolio">
+    </div>
+    <div class="project-card" data-title="Video Editing" onclick="showProject('project3')">
+      <img src="mycapcut.png" alt="Capcut Editing">
+    </div>
+  </div>
+
+  <!-- Project Details -->
+  <div id="project1" class="project-details">
+    <img src="mynetbeans1.png" alt="Cafe System Project">
+    <h2>Cafe Management System</h2>
+    <p>This system helps streamline café operations,
+       including taking customer orders, managing menus,
+        and connecting to Arduino for receipt printing and
+         buzzer notifications. It provides an efficient way to 
+         manage daily transactions and monitor sales performance.</p>
+  </div>
+
+  <div id="project2" class="project-details">
+    <img src="Mywebsite.png" alt="Portfolio Project">
+    <h2>Portfolio Website</h2>
+    <p>A personal portfolio site showcasing projects,
+       skills, and achievements. The design includes interactive
+        animations, glowing gradient effects, and a responsive layout 
+        that adapts to all screen sizes. Built with HTML, CSS, and JavaScript.</p>
+  </div>
+
+  <div id="project3" class="project-details">
+    <img src="mycapcut.png" alt="Fishermen Project">
+    <h2>Capcut Editing</h2>
+    <p>This project involves editing clips by trimming, 
+          merging, and adding transitions, effects, and 
+          filters to enhance storytelling and visual impact. 
+          It also includes incorporating background music,
+           text overlays, animations, and creative templates 
+           to produce engaging content suitable for social media,
+            marketing, or personal use.</p>
+  </div>
+</section>
+      
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section id="activities" class="reveal">
+    <section class="activities-section">
+  <h2>Laboratory Activities</h2>
+  <div class="activities-grid">
+
+      <div class="activity-card red">
+      <h3>Activity 1</h3>
+      <p>Participated in local tech literacy training for students.</p>
+      <a href="activity1/first.html" target="_blank" class="view-btn">View</a>
+    </div>
+  <div class="activity-card orange">
+      <h3>activity 2</h3>
+      <p>Developed a functional prototype within 48 hours using HTML, CSS, and JS.</p>
+      <a href="activity2/k.html" target="_blank" class="view-btn">View</a>
+    </div>
+
+ <div class="activity-card green">
+      <h3>activity 3</h3>
+      <p>Learned and applied principles of user-centered design in real case studies.</p>
+      <a href="activity3/act3.html" target="_blank" class="view-btn">View</a>
+    </div>
+
+    <div class="activity-card blue">
+      <h3>activity 4</h3>
+      <p>Presented an interactive web app showcasing real-time system data.</p>
+      <a href="activity4/pinki.html" target="_blank" class="view-btn">View</a>
+    </div>
+
+      <div class="activity-card purple">
+      <h3>activity 5</h3>
+      <p>Worked on a study analyzing user behavior and software usability patterns.</p>
+      <a href="activity5/act5.html" target="_blank" class="view-btn">View</a>
+    </div>
+      <div class="activity-card red">
+      <h3>activity 6</h3>
+      <p>Worked on a study analyzing user behavior and software usability patterns.</p>
+      <a href="activity6/act6.html" target="_blank" class="view-btn">View</a>
+    </div>
+
+  </div>
+</section>
+
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> Your Name — Built with ❤️
+  </footer>
+   <script src="script.js"></script>
+</body>
+</html>
